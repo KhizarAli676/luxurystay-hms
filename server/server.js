@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ path: __dirname + '/.env' });
 const express = require('express'), cors = require('cors'), helmet = require('helmet'), morgan = require('morgan');
 const rateLimit = require('express-rate-limit'), path = require('path'), fs = require('fs');
 
@@ -34,4 +34,8 @@ app.use((err, req, res, next) => {
   if (!err.status) console.error(err);
   res.status(err.status || 500).json({ message: err.status ? err.message : 'Server error. Please try again.' });
 });
-app.listen(process.env.PORT || 5000, () => console.log('API running on port ' + (process.env.PORT || 5000)));
+if (require.main === module) {
+  app.listen(process.env.PORT || 5000, () => console.log('API running on port ' + (process.env.PORT || 5000)));
+}
+
+module.exports = app;
