@@ -13,11 +13,35 @@ router.post('/login', wrap(async (req, res) => {
 }));
 
 // Anyone can sign up, and always as a guest. An admin gives staff roles later (see /api/users).
+// Supabase may refuse to send confirmation emails when its rate limit is hit. Keep that
+// failure friendly and briefly pause further attempts so users don't make it worse.
+const cooldownUntil = new Map();
+const COOLDOWN = 60_000;
+
 router.post('/register', wrap(async (req, res) => {
-  const { name, email, password } = req.body;
+  const name = String(req.body.name || '').trim();
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const { password } = req.body;
   if (!name || !email || !password || password.length < 6) throw fail(400, 'Name, email and a password of 6+ characters are required');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw fail(400, 'Please enter a valid email address');
+
+  const key = req.ip || req.socket.remoteAddress || 'unknown';
+  if ((cooldownUntil.get(key) || 0) > Date.now()) {
+    throw fail(429, 'Too many signup emails right now. Please try again in a minute.');
+  }
+
   const { data, error } = await anon.auth.signUp({ email, password, options: { data: { name } } });
-  if (error) throw fail(400, error.message);
+  if (error) {
+    const message = error.message || '';
+    if (/rate.?limit|too many requests|email.*limit/i.test(message)) {
+      cooldownUntil.set(key, Date.now() + COOLDOWN);
+      throw fail(429, 'Too many signup emails right now. Please try again in a minute.');
+    }
+    if (/already (registered|exists)/i.test(message)) throw fail(409, 'An account with this email already exists. Try logging in.');
+    if (/password/i.test(message)) throw fail(400, 'That password is not allowed. Please choose a different one.');
+    if (/email/i.test(message)) throw fail(400, 'Please enter a valid email address.');
+    throw fail(400, message);
+  }
   if (!data.session) return res.status(201).json({ needsConfirm: true });
   res.status(201).json(await reply(data.session, data.user.id));
 }));

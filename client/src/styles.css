@@ -923,6 +923,110 @@ tbody tr:hover td:first-child { color: var(--emerald); }
 .auth-card .link { display: block; width: 100%; margin-top: 16px; text-align: center; font-size: 13px; }
 .auth-foot { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; text-align: center; }
 
+/* VIP splash curtain */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  text-align: center;
+  color: var(--gold-light);
+  background: radial-gradient(circle at 50% 42%, #14564c 0, #0a3b35 40%, #061f1c 100%);
+  animation: splashIn .45s ease both;
+}
+.splash::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background-image: radial-gradient(circle, rgba(230, 205, 146, .65) 1px, transparent 1.4px);
+  background-size: 150px 150px;
+  opacity: .24;
+  animation: splashDrift 26s linear infinite;
+}
+.splash::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(230, 205, 146, .22);
+  border-radius: 22px;
+  pointer-events: none;
+  animation: splashFrame 1s ease both;
+}
+.splash > * { position: relative; z-index: 1; }
+.splash-glow {
+  position: absolute;
+  width: min(80vw, 660px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 205, 146, .22), transparent 66%);
+  filter: blur(8px);
+  animation: splashBreath 3.2s ease-in-out infinite;
+}
+.splash-emblem { position: relative; display: grid; place-items: center; width: 104px; height: 104px; margin-bottom: 26px; }
+.splash-orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(230, 205, 146, .6);
+  border-radius: 50%;
+  animation: orbit 8s linear infinite;
+}
+.splash-orbit::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px rgba(230, 205, 146, .9);
+}
+.splash-orbit.inner { inset: 12px; border-style: dashed; border-color: rgba(230, 205, 146, .38); animation-direction: reverse; animation-duration: 12s; }
+.splash-crown { position: absolute; top: -13px; color: var(--gold); filter: drop-shadow(0 0 8px rgba(230, 205, 146, .55)); }
+.splash-mark {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 46px;
+  line-height: 1;
+  background: linear-gradient(120deg, #b9924f, #fff3cf 50%, #c8a35c);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldtext 4s ease infinite;
+}
+.splash-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: rgba(230, 205, 146, .7);
+  animation: rise .5s .1s ease both;
+}
+.splash-title {
+  margin: 8px 0 0;
+  font-size: clamp(38px, 7vw, 64px);
+  letter-spacing: .06em;
+  background: linear-gradient(110deg, #c8a35c 10%, #fff4d3 45%, #e6cd92 65%, #b9924f 90%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldtext 3.5s ease infinite;
+}
+.splash-rule { display: block; width: min(260px, 60vw); height: 1px; margin: 18px 0 14px; overflow: hidden; background: linear-gradient(90deg, transparent, rgba(230, 205, 146, .45), transparent); }
+.splash-rule i { display: block; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); animation: ruleSlide 1.6s ease-in-out infinite; }
+.splash-tag { margin: 0; font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(15px, 3vw, 19px); font-style: italic; color: rgba(230, 205, 146, .88); }
+.splash-bar { display: block; width: min(220px, 55vw); height: 2px; margin-top: 30px; overflow: hidden; border-radius: 99px; background: rgba(230, 205, 146, .18); }
+.splash-bar i { display: block; width: 100%; height: 100%; transform-origin: left; background: linear-gradient(90deg, var(--gold), var(--gold-light)); box-shadow: 0 0 10px rgba(230, 205, 146, .7); animation: loadBar 1.4s cubic-bezier(.6, .05, .2, 1) both; }
+.splash-foot { margin-top: 14px; font-size: 9px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: rgba(230, 205, 146, .55); }
+.splash.leaving { animation: splashOut .42s ease forwards; }
+
 /* Motion */
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -933,6 +1037,13 @@ tbody tr:hover td:first-child { color: var(--emerald); }
 @keyframes artSweep { from { background-position: 160% 0; } to { background-position: -80% 0; } }
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes rowIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+@keyframes splashIn { from { opacity: 0; transform: scale(1.035); } to { opacity: 1; transform: none; } }
+@keyframes splashOut { to { opacity: 0; transform: scale(.985); filter: blur(5px); visibility: hidden; } }
+@keyframes splashDrift { to { transform: translate3d(75px, 45px, 0); } }
+@keyframes splashBreath { 0%, 100% { transform: scale(.9); opacity: .65; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes splashFrame { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes ruleSlide { from { transform: translateX(-110%); } to { transform: translateX(270%); } }
+@keyframes loadBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .card, .key, .stats > div, .tw { animation: rise .32s ease both; }
 .view { animation: viewIn .3s ease both; }
 .side a.active { position: relative; }
@@ -1021,7 +1132,7 @@ tbody tr:hover td:first-child { color: var(--emerald); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 @media print {
-  .side, .topbar, .noprint, .ph, .tw, .inline, .hero-art { display: none !important; }
+  .side, .topbar, .noprint, .ph, .tw, .inline, .hero-art, .splash { display: none !important; }
   tbody tr { animation: none !important; }
   .modal { position: static; background: none; padding: 0; backdrop-filter: none; }
   .paper { box-shadow: none; border: 0; padding: 0; }

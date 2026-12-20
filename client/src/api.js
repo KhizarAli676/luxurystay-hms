@@ -15,7 +15,7 @@ async function req(method, url, body) {
   }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && !url.startsWith('/auth/')) { clearSession(); window.dispatchEvent(new Event('session-expired')); }
-  if (!res.ok) throw new Error(data.message || 'Something went wrong');
+  if (!res.ok) throw Object.assign(new Error(data.message || 'Something went wrong'), { status: res.status });
   return data;
 }
 export const api = { get: u => req('GET', u), post: (u, b) => req('POST', u, b), put: (u, b) => req('PUT', u, b), del: u => req('DELETE', u) };
