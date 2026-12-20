@@ -314,7 +314,26 @@ input::placeholder { color: var(--muted); opacity: .85; }
 .logout-top:hover { border-color: var(--bad); color: var(--bad); transform: translateY(-1px); }
 
 /* Page heading */
-.ph { margin: 0 0 22px; }
+.ph { position: relative; overflow: hidden; margin: 0 0 22px; }
+.ph-art {
+  position: absolute;
+  right: 0;
+  top: -26px;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(200, 163, 92, .22);
+  border-radius: 50%;
+  color: var(--gold);
+  opacity: .45;
+  pointer-events: none;
+  animation: artFloat 9s ease-in-out infinite;
+}
+.ph-art::before { content: ''; position: absolute; inset: 15px; border: 1px dashed rgba(200, 163, 92, .34); border-radius: 50%; animation: spin 34s linear infinite; }
+.ph-art::after { content: ''; position: absolute; inset: 41px; border: 1px solid rgba(200, 163, 92, .28); border-radius: 50%; }
+.ph-art .icon { width: 38px; height: 38px; }
+.ph .eyebrow, .ph h1, .ph p { position: relative; z-index: 1; }
 .ph::before {
   content: '';
   display: block;
@@ -579,7 +598,7 @@ th {
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-tbody tr { transition: background .15s ease; }
+tbody tr { transition: background .15s ease; animation: rowIn .35s ease both; }
 tbody tr:hover { background: var(--surface-2); }
 tr:last-child td { border-bottom: 0; }
 tbody td:first-child { font-weight: 700; color: var(--ink); }
@@ -776,7 +795,26 @@ tbody tr:hover td:first-child { color: var(--emerald); }
   border-radius: 50%;
   background: linear-gradient(180deg, rgba(230, 205, 146, .10), transparent);
 }
-.hero > :not(.hero-orbit) { position: relative; z-index: 1; }
+.hero > :not(.hero-orbit):not(.hero-art) { position: relative; z-index: 1; }
+.hero-art {
+  position: absolute;
+  right: -3%;
+  bottom: -5%;
+  width: min(66%, 620px);
+  height: 82%;
+  background: url('/hotel-hero.svg') center/contain no-repeat;
+  opacity: .48;
+  pointer-events: none;
+  animation: artFloat 11s ease-in-out infinite;
+}
+.hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .12) 50%, transparent 62%);
+  background-size: 260% 100%;
+  animation: artSweep 9s linear infinite;
+}
 .hero-orbit {
   position: absolute;
   border: 1px solid rgba(230, 205, 146, .18);
@@ -891,6 +929,10 @@ tbody tr:hover td:first-child { color: var(--emerald); }
 @keyframes shine { 0%, 60% { left: -60%; } 80%, 100% { left: 140%; } }
 @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes goldtext { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes artFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.015); } }
+@keyframes artSweep { from { background-position: 160% 0; } to { background-position: -80% 0; } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes rowIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 .card, .key, .stats > div, .tw { animation: rise .32s ease both; }
 .view { animation: viewIn .3s ease both; }
 .side a.active { position: relative; }
@@ -953,7 +995,7 @@ tbody tr:hover td:first-child { color: var(--emerald); }
   .hero { min-height: 260px; padding: 36px 24px; }
   .hero .brand-login { margin-bottom: 24px; }
   .hero h1 { font-size: 42px; }
-  .hero ul, .hero .foot-note, .hero-showcase { display: none; }
+  .hero ul, .hero .foot-note, .hero-showcase, .hero-art, .ph-art { display: none; }
   .auth-panel { padding: 28px 18px 40px; }
 }
 @media (max-width: 520px) {
@@ -979,7 +1021,8 @@ tbody tr:hover td:first-child { color: var(--emerald); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 @media print {
-  .side, .topbar, .noprint, .ph, .tw, .inline { display: none !important; }
+  .side, .topbar, .noprint, .ph, .tw, .inline, .hero-art { display: none !important; }
+  tbody tr { animation: none !important; }
   .modal { position: static; background: none; padding: 0; backdrop-filter: none; }
   .paper { box-shadow: none; border: 0; padding: 0; }
   body { background: #fff; }

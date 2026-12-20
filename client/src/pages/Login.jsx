@@ -11,6 +11,7 @@ export default function Login() {
   };
   return <div className="login">
     <aside className="hero">
+      <span className="hero-art" aria-hidden="true" />
       <span className="hero-orbit orbit-a" aria-hidden="true" />
       <span className="hero-orbit orbit-b" aria-hidden="true" />
       <div className="brand-login"><span className="brand-mark">L</span>LuxuryStay</div>

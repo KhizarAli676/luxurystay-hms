@@ -55,12 +55,12 @@ export const Tag = ({ s }) => <span className={'tag ' + s}>{s}</span>;
 export const Err = ({ msg }) => msg ? <p className="err" role="alert">{msg}</p> : null;
 export const Empty = ({ children }) => <p className="empty"><Icon name="Inbox" size={24} />{children}</p>;
 export function Page({ title, note, children }) {
-  return <section className="page"><header className="ph"><span className="eyebrow"><Icon name="Shield" size={12} />LuxuryStay · Workspace</span><h1>{title}</h1>{note && <p>{note}</p>}</header>{children}</section>;
+  return <section className="page"><header className="ph"><span className="ph-art" aria-hidden="true"><Icon name="Diamond" size={38} /></span><span className="eyebrow"><Icon name="Shield" size={12} />LuxuryStay · Workspace</span><h1>{title}</h1>{note && <p>{note}</p>}</header>{children}</section>;
 }
 export function Table({ head, rows, empty = 'Nothing here yet.' }) {
   if (!rows.length) return <Empty>{empty}</Empty>;
   return <div className="tw"><table><thead><tr>{head.map(h => <th key={h}>{h}</th>)}</tr></thead>
-    <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
+    <tbody>{rows.map((r, i) => <tr key={i} style={{ animationDelay: Math.min(i, 12) * 22 + 'ms' }}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
 }
 // Runs an async action, showing any error message
 export function useAct(after) {
