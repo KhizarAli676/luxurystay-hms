@@ -10,9 +10,11 @@ app.set('trust proxy', 1);
 app.use(helmet());
 
 const allowedOrigins = (process.env.CLIENT_URL || '').split(',').map(s => s.trim()).filter(Boolean);
+// Local dev runs on localhost/127.0.0.1 with a Vite proxy; allow those origins too.
+const isLocalOrigin = origin => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin || '');
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return callback(null, true);
+    if (!origin || isLocalOrigin(origin) || allowedOrigins.includes(origin) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return callback(null, true);
     callback(new Error('Not allowed by CORS'));
   }
 }));
