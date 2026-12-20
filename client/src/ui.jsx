@@ -31,6 +31,8 @@ const PATHS = {
   User: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',
   Clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',
   Shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+  Crown: 'M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z',
+  Diamond: 'M12 3l9 9-9 9-9-9z',
 };
 export function Icon({ name, size = 18, className = '' }) {
   return <svg className={'icon ' + className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PATHS[name] || PATHS.Dashboard} /></svg>;

@@ -53,7 +53,7 @@ export default function App() {
   const today = new Date().toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long' });
   return <div className="app">
     <nav className="side">
-      <div className="brand"><span className="brand-mark">L</span>LuxuryStay</div>
+      <div className="brand"><span className="brand-mark">L</span><span className="brand-copy"><span>LuxuryStay</span><small><Icon name="Crown" size={11} />Hospitality OS</small></span></div>
       {groups.map(g => <div key={g.label}>
         <div className="nav-label">{g.label}</div>
         {g.items.map(p => <NavLink key={p.path} to={p.path} end><Icon name={p.label} />{p.label}</NavLink>)}
@@ -66,8 +66,9 @@ export default function App() {
     </nav>
     <main className="main">
       <div className="topbar">
+        <span className="greeting">Welcome back, {user.name}</span>
         <span className="today">{today}</span>
-        <span className="role-pill">{user.role}</span>
+        <span className="role-pill"><Icon name="Diamond" size={11} />{user.role}</span>
         {user.role !== 'guest' && <Bell />}
         <button className="logout-top" onClick={logout}><Icon name="CheckOut" />Log out</button>
       </div>

@@ -12,7 +12,7 @@ export default function Login() {
   return <div className="login">
     <aside className="hero">
       <div className="brand-login"><span className="brand-mark">L</span>LuxuryStay</div>
-      <span className="kicker">Hospitality, refined</span>
+      <span className="kicker"><Icon name="Crown" size={12} />LuxuryStay Privilege</span>
       <h1>Every stay,<br />beautifully managed.</h1>
       <p>Every room, booking and bill for the whole hotel chain, in one place.</p>
       <ul><li><Icon name="Rooms" size={18} />Live room board</li><li><Icon name="Billing" size={18} />Reservations and billing</li><li><Icon name="Housekeeping" size={18} />Housekeeping in sync</li></ul>
