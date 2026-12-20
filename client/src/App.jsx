@@ -1,4 +1,5 @@
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { useAuth } from './auth.jsx';
 import { Icon, useLoad } from './ui.jsx';
 import { api } from './api.js';
@@ -39,8 +40,21 @@ function Bell() {
       <button className="btn ghost" onClick={() => api.put('/notifications/read').then(reload)}>Mark all read</button></div></details>;
 }
 
+function ThemeToggle() {
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem('ls-theme');
+    return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    localStorage.setItem('ls-theme', dark ? 'dark' : 'light');
+  }, [dark]);
+  return <button className="theme-toggle" onClick={() => setDark(!dark)} aria-label="Toggle light or dark theme" title="Toggle theme"><Icon name={dark ? 'Sun' : 'Moon'} size={16} /></button>;
+}
+
 export default function App() {
   const { user, ready, logout } = useAuth();
+  const loc = useLocation();
   if (!ready) return <p className="empty">Loading…</p>;
   if (!user) return <Login />;
   const mine = PAGES.filter(p => p.roles.includes(user.role));
@@ -69,13 +83,16 @@ export default function App() {
         <span className="greeting">Welcome back, {user.name}</span>
         <span className="today">{today}</span>
         <span className="role-pill"><Icon name="Diamond" size={11} />{user.role}</span>
+        <ThemeToggle />
         {user.role !== 'guest' && <Bell />}
         <button className="logout-top" onClick={logout}><Icon name="CheckOut" />Log out</button>
       </div>
-      <Routes>
-        {mine.map(p => <Route key={p.path} path={p.path} element={p.el} />)}
-        <Route path="*" element={<Navigate to={mine[0].path} />} />
-      </Routes>
+      <div className="view" key={loc.pathname}>
+        <Routes>
+          {mine.map(p => <Route key={p.path} path={p.path} element={p.el} />)}
+          <Route path="*" element={<Navigate to={mine[0].path} />} />
+        </Routes>
+      </div>
     </main>
   </div>;
 }
