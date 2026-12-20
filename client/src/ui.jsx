@@ -15,7 +15,7 @@ export const Tag = ({ s }) => <span className={'tag ' + s}>{s}</span>;
 export const Err = ({ msg }) => msg ? <p className="err" role="alert">{msg}</p> : null;
 export const Empty = ({ children }) => <p className="empty">{children}</p>;
 export function Page({ title, note, children }) {
-  return <section><header className="ph"><h1>{title}</h1>{note && <p>{note}</p>}</header>{children}</section>;
+  return <section className="page"><header className="ph"><span className="eyebrow">LuxuryStay · Workspace</span><h1>{title}</h1>{note && <p>{note}</p>}</header>{children}</section>;
 }
 export function Table({ head, rows, empty = 'Nothing here yet.' }) {
   if (!rows.length) return <Empty>{empty}</Empty>;
