@@ -61,7 +61,7 @@ export default function App() {
       <div className="who">
         <span className="avatar">{String(user.name || '?').slice(0, 1).toUpperCase()}</span>
         <span className="who-meta"><strong>{user.name}</strong><small>{user.role}</small></span>
-        <button onClick={logout}>Log out</button>
+        <button onClick={logout}><Icon name="CheckOut" />Log out</button>
       </div>
     </nav>
     <main className="main">
@@ -69,6 +69,7 @@ export default function App() {
         <span className="today">{today}</span>
         <span className="role-pill">{user.role}</span>
         {user.role !== 'guest' && <Bell />}
+        <button className="logout-top" onClick={logout}><Icon name="CheckOut" />Log out</button>
       </div>
       <Routes>
         {mine.map(p => <Route key={p.path} path={p.path} element={p.el} />)}
