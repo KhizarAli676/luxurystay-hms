@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../auth.jsx';
-import { Err } from '../ui.jsx';
+import { Err, Icon } from '../ui.jsx';
 export default function Login() {
   const { login, register } = useAuth();
   const [mode, setMode] = useState('login'), [f, setF] = useState({ name: '', email: '', password: '' }), [err, setErr] = useState(''), [note, setNote] = useState('');
@@ -15,12 +15,12 @@ export default function Login() {
       <span className="kicker">Hospitality, refined</span>
       <h1>Every stay,<br />beautifully managed.</h1>
       <p>Every room, booking and bill for the whole hotel chain, in one place.</p>
-      <ul><li>Live room board</li><li>Reservations and billing</li><li>Housekeeping in sync</li></ul>
+      <ul><li><Icon name="Rooms" size={18} />Live room board</li><li><Icon name="Billing" size={18} />Reservations and billing</li><li><Icon name="Housekeeping" size={18} />Housekeeping in sync</li></ul>
       <span className="foot-note">LuxuryStay · Hospitality OS</span>
     </aside>
     <div className="auth-panel">
       <form onSubmit={submit} className="auth-card">
-        <span className="eyebrow">{mode === 'login' ? 'Welcome back' : 'Join as a guest'}</span>
+        <span className="eyebrow"><Icon name="Shield" size={12} />{mode === 'login' ? 'Welcome back' : 'Join as a guest'}</span>
         <h2>{mode === 'login' ? 'Log in' : 'Create guest account'}</h2>
         <p className="auth-sub">{mode === 'login' ? 'Sign in to manage your stay and requests.' : 'A quick account is all you need.'}</p>
         {mode === 'register' && <label>Full name<input value={f.name} onChange={set('name')} required /></label>}

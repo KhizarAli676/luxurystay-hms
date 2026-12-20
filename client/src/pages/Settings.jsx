@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
-import { Err, Page, useAct, useLoad } from '../ui.jsx';
+import { Err, Icon, Page, useAct, useLoad } from '../ui.jsx';
 export default function Settings() {
   const [s, load, e] = useLoad('settings', () => api.get('/settings')), [f, setF] = useState(null), [saved, setSaved] = useState(false), [err, act] = useAct(load);
   useEffect(() => { if (s) setF(s); }, [s]);
@@ -19,8 +19,8 @@ export default function Settings() {
       {f.services.map((x, i) => <div className="inline" key={i}>
         <input value={x.name} onChange={ev => svc(i, 'name', ev.target.value)} />
         <input type="number" min="0" value={x.price} onChange={ev => svc(i, 'price', ev.target.value)} />
-        <button type="button" className="link danger" onClick={() => setF({ ...f, services: f.services.filter((_, j) => j !== i) })}>Remove</button></div>)}
-      <button type="button" className="btn ghost" onClick={() => setF({ ...f, services: [...f.services, { name: '', price: 0 }] })}>Add service</button>
+        <button type="button" className="link danger" onClick={() => setF({ ...f, services: f.services.filter((_, j) => j !== i) })}><Icon name="Trash" />Remove</button></div>)}
+      <button type="button" className="btn ghost" onClick={() => setF({ ...f, services: [...f.services, { name: '', price: 0 }] })}><Icon name="Plus" />Add service</button>
       <Err msg={err} />{saved && <p className="ok">Settings saved.</p>}
-      <button className="btn">Save settings</button></form></Page>;
+      <button className="btn"><Icon name="Check" />Save settings</button></form></Page>;
 }
