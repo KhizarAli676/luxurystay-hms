@@ -54,4 +54,10 @@ housekeeping: rooms (status) and housekeeping tasks. guest: own requests and fee
 `npm run build`, then `npm start`: Express serves the built website and the API from one address.
 On a host, set the same variables as in `server/.env`.
 
+### Vercel (configured, not deployed)
+`vercel.json` contains the build settings for the Vite frontend (`client/`). Nothing is deployed
+automatically — to deploy later, import the GitHub repo in Vercel and set the environment variable
+`VITE_API_URL` to the public URL of the Express API. The Express server (`server/`) is not part of
+this static Vercel site; host it separately and allow the Vercel domain in `CLIENT_URL` (CORS).
+
 Not included: automated tests, sending email from the server, payment gateway.
