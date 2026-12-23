@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from './auth.jsx';
 import { Icon, useLoad } from './ui.jsx';
 import { api } from './api.js';
+import { CookieNotice, LegalDialog } from './legal.jsx';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Rooms from './pages/Rooms.jsx';
@@ -55,6 +56,12 @@ function ThemeToggle() {
 export default function App() {
   const { user, ready, logout } = useAuth();
   const loc = useLocation();
+  const [legal, setLegal] = useState(null);
+  useEffect(() => {
+    const open = e => setLegal(e.detail);
+    window.addEventListener('open-legal', open);
+    return () => window.removeEventListener('open-legal', open);
+  }, []);
   if (!ready) return <p className="empty">Loading…</p>;
   if (!user) return <Login />;
   const mine = PAGES.filter(p => p.roles.includes(user.role));
@@ -93,6 +100,15 @@ export default function App() {
           <Route path="*" element={<Navigate to={mine[0].path} />} />
         </Routes>
       </div>
+      <footer className="app-foot">
+        <span>© {new Date().getFullYear()} LuxuryStay</span>
+        <span className="app-foot-links">
+          <button type="button" className="link" onClick={() => setLegal('privacy')}>Privacy Policy</button>
+          <button type="button" className="link" onClick={() => setLegal('cookies')}>Cookie Policy</button>
+        </span>
+      </footer>
     </main>
+    {!legal && <CookieNotice />}
+    <LegalDialog kind={legal} onClose={() => setLegal(null)} />
   </div>;
 }

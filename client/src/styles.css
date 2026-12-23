@@ -922,6 +922,26 @@ tbody tr:hover td:first-child { color: var(--emerald); }
 .auth-card .btn { width: 100%; margin-top: 22px; padding: 12px; }
 .auth-card .link { display: block; width: 100%; margin-top: 16px; text-align: center; font-size: 13px; }
 .auth-foot { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; text-align: center; }
+.legal-links { display: flex; justify-content: center; gap: 10px; margin: 10px 0 0; font-size: 11px; color: var(--muted); }
+.legal-links .link, .app-foot .link, .cookie-link { font-size: inherit; padding: 0; }
+.app-foot { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.app-foot-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.legal-modal { z-index: 120; }
+.legal-paper { width: min(760px, 100%); }
+.legal-head h2 { margin-top: 4px; font-size: 34px; }
+.legal-updated { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+.legal-body { display: grid; gap: 14px; margin-top: 18px; }
+.legal-section { padding: 14px 0; border-top: 1px solid var(--line); }
+.legal-section h3 { margin: 0 0 6px; font-size: 15px; font-family: 'Manrope', system-ui, sans-serif; font-weight: 800; }
+.legal-section p { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.75; }
+.legal-actions { margin-top: 18px; }
+.cookie-note { position: fixed; left: 18px; right: 18px; bottom: 18px; z-index: 110; display: flex; justify-content: center; pointer-events: none; }
+.cookie-note-inner { pointer-events: auto; display: flex; align-items: center; gap: 14px; max-width: 920px; width: min(920px, 100%); padding: 14px 18px; background: rgba(18, 37, 33, .96); color: #edf4f1; border: 1px solid rgba(200, 163, 92, .35); border-radius: 16px; box-shadow: var(--shadow-lg); backdrop-filter: blur(10px); }
+.cookie-note-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(200, 163, 92, .14); color: var(--gold-light); flex-shrink: 0; }
+.cookie-note p { margin: 0; font-size: 13px; line-height: 1.65; color: #d7e5e1; }
+.cookie-note strong { color: #fff8e8; }
+.cookie-note .cookie-link { color: var(--gold-light); text-decoration: underline; margin-left: 4px; }
+.cookie-note .btn { margin-left: auto; white-space: nowrap; }
 
 /* VIP splash curtain */
 .splash {

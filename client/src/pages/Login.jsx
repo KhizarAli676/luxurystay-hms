@@ -1,9 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../auth.jsx';
 import { Err, Icon } from '../ui.jsx';
+import { CookieNotice, LegalDialog } from '../legal.jsx';
 export default function Login() {
   const { login, register } = useAuth();
-  const [mode, setMode] = useState('login'), [f, setF] = useState({ name: '', email: '', password: '' }), [err, setErr] = useState(''), [note, setNote] = useState(''), [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState('login'), [f, setF] = useState({ name: '', email: '', password: '' }), [err, setErr] = useState(''), [note, setNote] = useState(''), [busy, setBusy] = useState(false), [legal, setLegal] = useState(null);
+  useEffect(() => {
+    const open = e => setLegal(e.detail);
+    window.addEventListener('open-legal', open);
+    return () => window.removeEventListener('open-legal', open);
+  }, []);
   const set = k => e => setF({ ...f, [k]: e.target.value });
   const switchMode = () => { setErr(''); setNote(''); setMode(mode === 'login' ? 'register' : 'login'); };
   const submit = async e => {
@@ -57,7 +63,14 @@ export default function Login() {
         <button type="button" className="link" disabled={busy} onClick={switchMode}>
           {mode === 'login' ? 'Guest? Create an account' : 'Have an account? Log in'}</button>
         <p className="auth-foot">Secure access for guests and staff</p>
+        <p className="legal-links">
+          <button type="button" className="link" onClick={() => setLegal('privacy')}>Privacy Policy</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" className="link" onClick={() => setLegal('cookies')}>Cookie Policy</button>
+        </p>
       </form>
     </div>
+    {!legal && <CookieNotice />}
+    <LegalDialog kind={legal} onClose={() => setLegal(null)} />
   </div>;
 }
